@@ -1,0 +1,26 @@
+{
+  "name": "imd-1005-a4",
+  "version": "1.0.0",
+  "description": "| Name | Student Number |\r |------|---------------|\r | Hussein Araji | [Student #] |",
+  "main": "server.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arajihussein28-hash/gamefeast.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/arajihussein28-hash/gamefeast/issues"
+  },
+  "homepage": "https://github.com/arajihussein28-hash/gamefeast#readme",
+  "dependencies": {
+    "dotenv": "^17.4.0",
+    "express": "^5.2.1"
+  }
+}

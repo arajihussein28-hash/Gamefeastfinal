@@ -1,0 +1,102 @@
+[
+  {
+    "id": 1,
+    "title": "GTA VI Trailer Breaks YouTube Records with 200 Million Views",
+    "category": "Industry",
+    "excerpt": "Rockstar Games' highly anticipated Grand Theft Auto VI trailer has shattered YouTube records, becoming the most-viewed gaming trailer in history within its first week.",
+    "content": "Rockstar Games has once again proven why it's one of the biggest names in gaming. The GTA VI trailer, released earlier this month, has amassed over 200 million views on YouTube, making it the most-watched gaming trailer of all time. Set in Vice City, the trailer showcases stunning visuals powered by the latest RAGE engine, featuring incredibly detailed environments and lifelike character animations. Industry analysts predict the game will generate over $1 billion in its first day of sales, surpassing the records set by GTA V. The game is expected to launch in Fall 2025 for PlayStation 5 and Xbox Series X|S, with a PC release following later.",
+    "image": "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=800&h=450&fit=crop",
+    "date": "2025-03-28",
+    "author": "Alex Rivera"
+  },
+  {
+    "id": 2,
+    "title": "PlayStation 5 Pro: Everything We Know So Far",
+    "category": "Industry",
+    "excerpt": "Sony's mid-generation upgrade promises significant performance improvements including enhanced ray tracing and an AI-powered upscaling technology.",
+    "content": "Sony has officially unveiled the PlayStation 5 Pro, a mid-generation hardware upgrade that promises to push console gaming closer to high-end PC performance. The PS5 Pro features a significantly more powerful GPU with 67% more compute units than the standard PS5, offering enhanced ray tracing capabilities and a new AI-driven upscaling technology called PSSR (PlayStation Spectral Super Resolution). Games like Marvel's Spider-Man 2, Ratchet & Clank, and upcoming titles will receive patches to take advantage of the additional horsepower. The console is priced at $699.99 and does not include a disc drive, which is available separately for $79.99.",
+    "image": "https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=800&h=450&fit=crop",
+    "date": "2025-03-25",
+    "author": "Sarah Chen"
+  },
+  {
+    "id": 3,
+    "title": "Top 10 RPGs to Play in 2025: A Comprehensive Guide",
+    "category": "Guides",
+    "excerpt": "From epic open-world adventures to tactical masterpieces, here are the must-play RPGs that should be on every gamer's radar this year.",
+    "content": "2025 is shaping up to be one of the best years for RPG fans in recent memory. Leading the charge is the long-awaited sequel Dragon Age: The Veilguard, which continues BioWare's legacy of choice-driven storytelling. Kingdom Come: Deliverance II promises an even more immersive medieval experience with improved combat and AI. For JRPG enthusiasts, Metaphor: ReFantazio from the creators of Persona delivers a fresh fantasy setting with stunning art direction. Other notable entries include Avowed from Obsidian Entertainment, The Outer Worlds 2, and the final DLC expansion for Baldur's Gate 3. Whether you prefer Western or Eastern RPGs, there's something incredible waiting for every type of player.",
+    "image": "https://images.unsplash.com/photo-1552820728-8b83bb6b2b28?w=800&h=450&fit=crop",
+    "date": "2025-03-22",
+    "author": "Marcus Wong"
+  },
+  {
+    "id": 4,
+    "title": "Elden Ring DLC Shadow of the Erdtree Wins Game of the Year",
+    "category": "Reviews",
+    "excerpt": "FromSoftware's massive expansion has been recognized as the best gaming experience of the year, praised for its innovation and challenge.",
+    "content": "FromSoftware's Shadow of the Erdtree DLC for Elden Ring has been awarded Game of the Year at The Game Awards, a rare achievement for downloadable content. The expansion adds an entirely new realm called the Land of Shadow, featuring over 40 hours of additional content, new weapon types, spirit ashes, and some of the most challenging boss encounters in the Souls series. Critics have praised the DLC for its environmental storytelling, interconnected world design, and the way it expands upon the base game's lore. Director Hidetaka Miyazaki accepted the award, thanking the passionate community of players who have kept the game alive since its initial release.",
+    "image": "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=800&h=450&fit=crop",
+    "date": "2025-03-20",
+    "author": "Emma Rodriguez"
+  },
+  {
+    "id": 5,
+    "title": "The Rise of Cloud Gaming: Is the Future Already Here?",
+    "category": "Industry",
+    "excerpt": "With Xbox Cloud Gaming, GeForce Now, and PlayStation Portal expanding rapidly, cloud gaming is becoming a legitimate way to play AAA titles without expensive hardware.",
+    "content": "Cloud gaming has evolved from a niche experiment to a mainstream gaming option. Xbox Cloud Gaming now supports over 500 titles and is available on smart TVs from Samsung and LG, eliminating the need for a console entirely. NVIDIA's GeForce Now Ultimate tier offers RTX 4080-level performance via the cloud, allowing players to enjoy ray-traced gaming at 4K/120fps. PlayStation Portal has been updated to support cloud streaming of PS5 games, making it a true portable PlayStation. While internet speeds and latency remain challenges in some regions, the technology has reached a point where most players can enjoy a smooth, responsive experience. Industry analysts predict cloud gaming will account for 25% of all gaming revenue by 2027.",
+    "image": "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=800&h=450&fit=crop",
+    "date": "2025-03-18",
+    "author": "Jordan Park"
+  },
+  {
+    "id": 6,
+    "title": "Beginner's Guide to Building Your First Gaming PC in 2025",
+    "category": "Guides",
+    "excerpt": "Everything you need to know about picking the right components, avoiding common mistakes, and getting the best bang for your budget.",
+    "content": "Building a gaming PC in 2025 has never been more accessible thanks to competitive pricing between AMD and NVIDIA. For a solid 1080p gaming build, you can start with an AMD Ryzen 5 7600 or Intel Core i5-14400F paired with an RTX 4060 or RX 7600 XT for around $800 total. For 1440p gaming, step up to the RTX 4070 Super or RX 7800 XT with 32GB of DDR5 RAM. Key tips include: don't skimp on the power supply — get an 80+ Gold rated unit from a reputable brand. Invest in a good case with proper airflow. Use an NVMe SSD as your boot drive for dramatically faster load times. And always check for the latest BIOS updates for your motherboard to ensure compatibility with newer CPUs.",
+    "image": "https://images.unsplash.com/photo-1587202372775-e229f172b9d7?w=800&h=450&fit=crop",
+    "date": "2025-03-15",
+    "author": "Tyler Brooks"
+  },
+  {
+    "id": 7,
+    "title": "Valorant Champions 2025: Everything You Need to Know",
+    "category": "Esports",
+    "excerpt": "The biggest Valorant tournament of the year is approaching, featuring a $2 million prize pool and teams from every region competing for the title.",
+    "content": "Riot Games has announced the details for Valorant Champions 2025, the capstone event of the competitive season. Set to take place in Seoul, South Korea, the tournament will feature 16 teams from across all international regions competing for a $2 million prize pool. Notable contenders include Sentinels, FNATIC, DRX, and Paper Rex. The format includes a double-elimination bracket with best-of-five matches in the upper bracket and best-of-three in the lower bracket. New this year, Riot will introduce a pick-ban map system for the first time, adding an extra layer of strategy to the competition. The event runs from September 15-28 with tickets available for purchase starting next month.",
+    "image": "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&h=450&fit=crop",
+    "date": "2025-03-12",
+    "author": "Kim Soo-jin"
+  },
+  {
+    "id": 8,
+    "title": "Nintendo Switch 2 Officially Revealed: New Features and Launch Lineup",
+    "category": "Industry",
+    "excerpt": "Nintendo has finally pulled back the curtain on its next-generation console, featuring backwards compatibility, enhanced performance, and a new Mario game at launch.",
+    "content": "After months of speculation, Nintendo has officially revealed the Switch 2. The successor to the massively popular Nintendo Switch features a larger 8-inch LCD screen, magnetic Joy-Cons with HD rumble improvements, and significantly upgraded hardware that brings it closer to PS4 Pro-level performance. The console supports full backwards compatibility with Switch cartridges and digital purchases. The launch lineup includes a new 3D Mario title, Mario Kart World, and enhanced versions of The Legend of Zelda: Tears of the Kingdom and Metroid Prime 4. The Switch 2 is priced at $449.99 and will launch worldwide in June 2025.",
+    "image": "https://images.unsplash.com/photo-1578303512597-81e6cc155b3e?w=800&h=450&fit=crop",
+    "date": "2025-03-10",
+    "author": "Yuki Tanaka"
+  },
+  {
+    "id": 9,
+    "title": "How to Improve Your Aim in FPS Games: Pro Tips and Training Routines",
+    "category": "Guides",
+    "excerpt": "Professional players share their warmup routines and training techniques to help you develop better accuracy and reaction time.",
+    "content": "Improving your aim in competitive shooters takes consistent practice and the right methodology. Professional players recommend starting each session with 15-20 minutes of aim training using tools like Aim Lab or Kovaak's. Focus on three key areas: flick shots for quick target acquisition, tracking for maintaining crosshair placement on moving targets, and micro-adjustments for precision at range. Keep your sensitivity consistent across games — most pros use a relatively low sensitivity with a large mousepad. Make sure your desk setup promotes good posture with your arm resting comfortably. The 80/20 rule applies: 80% of your aim improvement comes from crosshair placement and game sense, while only 20% comes from raw mechanical skill. Finally, review your gameplay footage to identify patterns in your misses.",
+    "image": "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?w=800&h=450&fit=crop",
+    "date": "2025-03-08",
+    "author": "Alex Rivera"
+  },
+  {
+    "id": 10,
+    "title": "League of Legends Worlds 2025 Format Changes Announced",
+    "category": "Esports",
+    "excerpt": "Riot Games reveals major format overhaul for the World Championship, introducing a Swiss-style group stage and extended schedule.",
+    "content": "Riot Games has announced significant format changes for the 2025 League of Legends World Championship. The tournament will adopt a Swiss-style format for the group stage, replacing the traditional double round-robin groups. This means all teams will start with equal chances and be matched against opponents with similar records throughout the stage. The change aims to reduce 'groups of death' and ensure more competitive matches throughout the tournament. Additionally, the schedule has been extended from four weeks to six weeks, giving teams more rest days between matches. The Grand Final will be held at the newly constructed Tokyo Esports Arena with a capacity of 25,000 spectators.",
+    "image": "https://images.unsplash.com/photo-1560253023-3efd1f6ee483?w=800&h=450&fit=crop",
+    "date": "2025-03-05",
+    "author": "Kim Soo-jin"
+  }
+]

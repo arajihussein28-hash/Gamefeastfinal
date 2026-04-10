@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Game Feast — Discover, explore, and track the best video games across all platforms. Your ultimate game discovery hub.">
+  <title>Game Feast — Discover Your Next Favorite Game</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <!-- ========== NAVIGATION ========== -->
+  <!-- AI-assisted: Steam-style navigation with search -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo" aria-label="Game Feast Home">
+<span>Game</span><img src="images/logo.svg" alt="" class="navbar__logo-icon"><span class="navbar__logo-vault">Feast</span>
+      </a>
+
+      <ul class="navbar__links" id="navLinks" role="menubar">
+        <li role="none"><a href="index.html" class="navbar__link active" role="menuitem">Store</a></li>
+        <li role="none"><a href="games.html" class="navbar__link" role="menuitem">Games</a></li>
+        <li role="none"><a href="news.html" class="navbar__link" role="menuitem">News</a></li>
+        <li role="none"><a href="about.html" class="navbar__link" role="menuitem">About</a></li>
+      </ul>
+
+      <form class="navbar__search" action="games.html" method="get" onsubmit="return true;">
+        <input type="search" class="navbar__search-input" name="search" id="navSearch" placeholder="Searchup..." aria-label="Searchup">
+        <button type="submit" class="navbar__search-btn" aria-label="Search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+      </form>
+
+      <button class="navbar__hamburger" id="navHamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <!-- AI-assisted: Steam-style layout with featured game, categories, and sections -->
+  <main>
+    <!-- Featured Game Spotlight (Steam-style) -->
+    <section class="featured-spotlight" id="featuredSpotlight" aria-labelledby="featured-title">
+      <div class="container">
+        <h2 id="featured-title" class="section-label">Featured & Recommended</h2>
+        <div class="spotlight">
+          <div class="spotlight__main" id="spotlightMain">
+            <div class="skeleton spotlight__skeleton" aria-hidden="true"></div>
+          </div>
+          <div class="spotlight__info" id="spotlightInfo">
+            <h3 class="spotlight__game-title" id="spotlightTitle">Loading...</h3>
+            <div class="spotlight__screenshots" id="spotlightScreenshots"></div>
+            <div class="spotlight__tags" id="spotlightTags"></div>
+            <div class="spotlight__meta">
+              <span class="spotlight__badge" id="spotlightBadge">Now Available</span>
+            </div>
+          </div>
+          <button class="spotlight__nav spotlight__nav--prev" id="spotlightPrev" aria-label="Previous game">‹</button>
+          <button class="spotlight__nav spotlight__nav--next" id="spotlightNext" aria-label="Next game">›</button>
+        </div>
+        <div class="spotlight__dots" id="spotlightDots"></div>
+      </div>
+    </section>
+
+    <!-- Featured Games Section -->
+    <section class="section" aria-labelledby="featured-games-title">
+      <div class="container">
+        <h2 id="featured-games-title" class="section-label">Featured Games</h2>
+        <div class="games-row" id="featuredGrid" aria-live="polite">
+          <div class="skeleton skeleton--card" aria-hidden="true"></div>
+          <div class="skeleton skeleton--card" aria-hidden="true"></div>
+          <div class="skeleton skeleton--card" aria-hidden="true"></div>
+          <div class="skeleton skeleton--card" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Discounted Games Section -->
+    <section class="section" aria-labelledby="discount-title">
+      <div class="container">
+        <h2 id="discount-title" class="section-label">Special Offers</h2>
+        <div class="games-row" id="discountGrid" aria-live="polite">
+          <div class="skeleton skeleton--card" aria-hidden="true"></div>
+          <div class="skeleton skeleton--card" aria-hidden="true"></div>
+          <div class="skeleton skeleton--card" aria-hidden="true"></div>
+          <div class="skeleton skeleton--card" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top Sellers Section -->
+    <section class="section" aria-labelledby="topsellers-title">
+      <div class="container">
+        <h2 id="topsellers-title" class="section-label">Top Sellers</h2>
+        <div class="games-row" id="topSellersGrid" aria-live="polite">
+          <div class="skeleton skeleton--card" aria-hidden="true"></div>
+          <div class="skeleton skeleton--card" aria-hidden="true"></div>
+          <div class="skeleton skeleton--card" aria-hidden="true"></div>
+          <div class="skeleton skeleton--card" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Browse by Category Section -->
+    <section class="section categories-section" aria-labelledby="categories-title">
+      <div class="container">
+        <h2 id="categories-title" class="section-label">Browse by Category</h2>
+        <div class="categories-grid" id="categoriesGrid">
+          <a href="games.html?genre=co-op" class="category-card" id="categoryCoOp">
+            <div class="category-card__bg" id="categoryCoOpBg"></div>
+            <span class="category-card__label">Co-Operative</span>
+          </a>
+          <a href="games.html?genre=racing" class="category-card" id="categoryRacing">
+            <div class="category-card__bg" id="categoryRacingBg"></div>
+            <span class="category-card__label">Racing</span>
+          </a>
+          <a href="games.html?genre=rpg" class="category-card" id="categoryRPG">
+            <div class="category-card__bg" id="categoryRPGBg"></div>
+            <span class="category-card__label">Role-Playing</span>
+          </a>
+          <a href="games.html?genre=action" class="category-card" id="categoryAction">
+            <div class="category-card__bg" id="categoryActionBg"></div>
+            <span class="category-card__label">Action</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest News Preview -->
+    <section class="section" aria-labelledby="news-preview-title">
+      <div class="container">
+        <h2 id="news-preview-title" class="section-label">Latest News</h2>
+        <div class="news-preview__grid" id="newsPreviewGrid">
+          <div class="skeleton skeleton--card" aria-hidden="true"></div>
+          <div class="skeleton skeleton--card" aria-hidden="true"></div>
+          <div class="skeleton skeleton--card" aria-hidden="true"></div>
+        </div>
+        <div class="text-center" style="margin-top: var(--space-xl);">
+          <a href="news.html" class="btn btn--secondary">Read All News →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a href="index.html" class="navbar__logo">
+            <span class="navbar__logo-icon">🎮</span>
+            <span>Game</span>Feast
+          </a>
+          <p class="footer__brand-description">Your ultimate destination for discovering and exploring video games across every platform and genre.</p>
+          <div class="footer__socials">
+            <a href="#" class="footer__social-link" aria-label="Twitter">𝕏</a>
+            <a href="#" class="footer__social-link" aria-label="Discord">💬</a>
+            <a href="#" class="footer__social-link" aria-label="GitHub">⌨</a>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer__heading">Explore</h4>
+          <a href="games.html" class="footer__link">Browse Games</a>
+          <a href="news.html" class="footer__link">News</a>
+          <a href="about.html" class="footer__link">About Us</a>
+        </div>
+        <div>
+          <h4 class="footer__heading">Genres</h4>
+          <a href="games.html" class="footer__link">Action</a>
+          <a href="games.html" class="footer__link">RPG</a>
+          <a href="games.html" class="footer__link">Strategy</a>
+          <a href="games.html" class="footer__link">Adventure</a>
+        </div>
+        <div>
+          <h4 class="footer__heading">Platforms</h4>
+          <a href="games.html" class="footer__link">PC</a>
+          <a href="games.html" class="footer__link">PlayStation</a>
+          <a href="games.html" class="footer__link">Xbox</a>
+          <a href="games.html" class="footer__link">Nintendo</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2025 Game Feast. Built for IMD 1005.</p>
+        <p>Powered by <a href="https://www.igdb.com/" target="_blank" rel="noopener noreferrer">IGDB / Twitch API</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/fallback-data.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

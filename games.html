@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Browse and search thousands of video games. Filter by genre, platform, and rating. Powered by IGDB / Twitch API.">
+  <title>Game Catalog — Game Feast</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/games.css">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo" aria-label="Game Feast Home">
+<span>Game</span><img src="images/logo.svg" alt="" class="navbar__logo-icon"><span class="navbar__logo-vault">Feast</span>
+      </a>
+      <ul class="navbar__links" id="navLinks" role="menubar">
+        <li role="none"><a href="index.html" class="navbar__link" role="menuitem">Store</a></li>
+        <li role="none"><a href="games.html" class="navbar__link active" role="menuitem">Games</a></li>
+        <li role="none"><a href="news.html" class="navbar__link" role="menuitem">News</a></li>
+        <li role="none"><a href="about.html" class="navbar__link" role="menuitem">About</a></li>
+      </ul>
+      <form class="navbar__search" action="games.html" method="get" onsubmit="return true;">
+        <input type="search" class="navbar__search-input" name="search" id="navSearch" placeholder="Searchup..." aria-label="Searchup">
+        <button type="submit" class="navbar__search-btn" aria-label="Search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+      </form>
+      <button class="navbar__hamburger" id="navHamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <!-- ========== MAIN CONTENT — Vue.js App ========== -->
+  <!-- AI-assisted: Used Claude to help scaffold the Vue.js catalog application -->
+  <main id="gamesApp">
+    <!-- Catalog Header -->
+    <section class="catalog-header" aria-labelledby="catalog-title">
+      <div class="container">
+        <h1 id="catalog-title">Game <span class="text-gradient">Catalog</span></h1>
+        <p class="catalog-header__subtitle">Search and explore thousands of games across every platform.</p>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <section class="container" aria-label="Game search and filters">
+      <div class="catalog-controls">
+        <div class="catalog-search">
+          <span class="catalog-search__icon" aria-hidden="true">🔍</span>
+          <label for="gameSearch" class="sr-only">Search games</label>
+          <input
+            type="search"
+            id="gameSearch"
+            class="catalog-search__input"
+            placeholder="Search for a game..."
+            v-model="searchQuery"
+            @input="debouncedSearch"
+            @keyup.enter="fetchGames(1)"
+            aria-label="Search games"
+          >
+        </div>
+        <div class="catalog-filters">
+          <label for="genreFilter" class="sr-only">Filter by genre</label>
+          <select id="genreFilter" class="catalog-filter" v-model="selectedGenre" @change="fetchGames(1)">
+            <option value="">All Genres</option>
+            <option v-for="genre in genres" :key="genre.id" :value="genre.id">{{ genre.name }}</option>
+          </select>
+          <label for="platformFilter" class="sr-only">Filter by platform</label>
+          <select id="platformFilter" class="catalog-filter" v-model="selectedPlatform" @change="fetchGames(1)">
+            <option value="">All Platforms</option>
+            <option v-for="platform in platforms" :key="platform.id" :value="platform.id">{{ platform.name }}</option>
+          </select>
+          <label for="orderFilter" class="sr-only">Sort by</label>
+          <select id="orderFilter" class="catalog-filter" v-model="ordering" @change="fetchGames(1)">
+            <option value="-rating">Top Rated</option>
+            <option value="-released">Newest</option>
+            <option value="-added">Most Popular</option>
+            <option value="name">A – Z</option>
+            <option value="-metacritic">Metacritic</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results Info -->
+    <section class="container">
+      <div class="catalog-results-info" v-if="!loading && !error" aria-live="polite">
+        <span>{{ totalResults.toLocaleString() }} games found</span>
+      </div>
+
+      <!-- Error State -->
+      <div class="catalog-error" v-if="error" role="alert">
+        <div class="catalog-error__icon">⚠️</div>
+        <h2 class="catalog-error__title">Something went wrong</h2>
+        <p class="catalog-error__message">{{ error }}</p>
+        <button class="btn btn--primary" @click="fetchGames(currentPage)">Try Again</button>
+      </div>
+
+      <!-- Loading Skeleton -->
+      <div class="catalog-loading" v-if="loading" aria-label="Loading games">
+        <div class="skeleton skeleton--card" v-for="n in 8" :key="'sk-' + n" aria-hidden="true"></div>
+      </div>
+
+      <!-- Games Grid -->
+      <div class="catalog-grid" v-if="!loading && !error">
+        <a
+          v-for="game in games"
+          :key="game.id"
+          :href="'game-detail.html?id=' + game.id"
+          class="game-card"
+          :aria-label="'View details for ' + game.name"
+        >
+          <div class="game-card__image-wrapper">
+            <img
+              :src="getSafeImageUrl(game.background_image)"
+              :alt="game.name + ' cover art'"
+              class="game-card__image"
+              loading="lazy"
+              @error="$event.target.src='https://via.placeholder.com/600x338/1a1a2e/4fc3f7?text=No+Image'"
+            >
+            <div class="game-card__rating" v-if="game.rating">
+              ⭐ {{ game.rating.toFixed(1) }}
+            </div>
+          </div>
+          <div class="game-card__body">
+            <h3 class="game-card__title">{{ game.name }}</h3>
+            <div class="game-card__platforms">
+              <span
+                class="game-card__platform"
+                v-for="p in getPlatformNames(game.platforms)"
+                :key="p"
+              >{{ p }}</span>
+            </div>
+            <div class="game-card__genres">
+              <span class="game-card__genre" v-for="g in game.genres" :key="g.id">{{ g.name }}</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state" v-if="!loading && !error && games.length === 0">
+        <div class="empty-state__icon">🎮</div>
+        <h3 class="empty-state__title">No games found</h3>
+        <p>Try adjusting your search or filters.</p>
+      </div>
+
+      <!-- Load More -->
+      <div class="catalog-load-more" v-if="!loading && !error && hasNextPage">
+        <button class="btn btn--secondary btn--lg" @click="loadMore" :disabled="loadingMore">
+          <span v-if="loadingMore">Loading...</span>
+          <span v-else>Load More Games</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a href="index.html" class="navbar__logo">
+            <span class="navbar__logo-icon">🎮</span>
+            <span>Game</span>Feast
+          </a>
+          <p class="footer__brand-description">Your ultimate destination for discovering and exploring video games across every platform and genre.</p>
+        </div>
+        <div>
+          <h4 class="footer__heading">Explore</h4>
+          <a href="games.html" class="footer__link">Browse Games</a>
+          <a href="news.html" class="footer__link">News</a>
+          <a href="about.html" class="footer__link">About Us</a>
+        </div>
+        <div>
+          <h4 class="footer__heading">Genres</h4>
+          <a href="games.html" class="footer__link">Action</a>
+          <a href="games.html" class="footer__link">RPG</a>
+          <a href="games.html" class="footer__link">Strategy</a>
+        </div>
+        <div>
+          <h4 class="footer__heading">Platforms</h4>
+          <a href="games.html" class="footer__link">PC</a>
+          <a href="games.html" class="footer__link">PlayStation</a>
+          <a href="games.html" class="footer__link">Xbox</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2025 Game Feast. Built for IMD 1005.</p>
+        <p>Powered by <a href="https://www.igdb.com/" target="_blank" rel="noopener noreferrer">IGDB / Twitch API</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+  <!-- Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/fallback-data.js"></script>
+  <!-- AI-assisted: Vue.js 3 CDN for reactive catalog page -->
+  <script src="https://unpkg.com/vue@3/dist/vue.global.prod.js"></script>
+  <script src="js/games.js"></script>
+</body>
+</html>

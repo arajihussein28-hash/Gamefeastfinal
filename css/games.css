@@ -1,0 +1,195 @@
+/* ============================================
+   GAMES CATALOG PAGE — Styles
+   ============================================ */
+
+/* ---------- Catalog Header ---------- */
+.catalog-header {
+  padding: var(--space-3xl) 0 var(--space-xl);
+  text-align: center;
+}
+
+.catalog-header__title {
+  margin-bottom: var(--space-sm);
+}
+
+.catalog-header__subtitle {
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* ---------- Controls Bar ---------- */
+/* AI-assisted: Steam-style control bar */
+.catalog-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: center;
+  margin-bottom: var(--space-2xl);
+  padding: var(--space-lg);
+  background: linear-gradient(180deg, #0d0d0d 0%, #080808 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+}
+
+.catalog-search {
+  flex: 1;
+  min-width: 250px;
+  position: relative;
+}
+
+.catalog-search__icon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-text-dim);
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+.catalog-search__input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.75rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  color: var(--color-text);
+  font-size: 0.95rem;
+  transition: border-color var(--transition-fast);
+}
+
+/* AI-assisted: Steam-style search focus */
+.catalog-search__input:focus {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+}
+
+.catalog-search__input::placeholder {
+  color: var(--color-text-dim);
+}
+
+.catalog-filters {
+  display: flex;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+
+.catalog-filter {
+  min-width: 150px;
+  padding: 0.65rem 1rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  color: var(--color-text);
+  font-size: 0.9rem;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2394a3b8' d='M6 8.825a.5.5 0 0 1-.354-.146l-4-4a.5.5 0 0 1 .708-.708L6 7.617l3.646-3.646a.5.5 0 0 1 .708.708l-4 4A.5.5 0 0 1 6 8.825Z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+  transition: border-color var(--transition-fast);
+}
+
+.catalog-filter:focus {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+@media (max-width: 640px) {
+  .catalog-controls {
+    flex-direction: column;
+  }
+
+  .catalog-search {
+    min-width: 100%;
+  }
+
+  .catalog-filters {
+    width: 100%;
+  }
+
+  .catalog-filter {
+    flex: 1;
+    min-width: calc(50% - var(--space-sm));
+  }
+}
+
+/* ---------- Results Info ---------- */
+.catalog-results-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-lg);
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+/* ---------- Games Grid ---------- */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-lg);
+}
+
+/* ---------- Load More ---------- */
+.catalog-load-more {
+  text-align: center;
+  margin-top: var(--space-2xl);
+}
+
+/* ---------- Loading State ---------- */
+.catalog-loading {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-lg);
+}
+
+/* ---------- Error State ---------- */
+/* AI-assisted: Gaming-style error state */
+.catalog-error {
+  text-align: center;
+  padding: var(--space-3xl);
+  background: linear-gradient(180deg, #0d0d0d 0%, #080808 100%);
+  border-radius: var(--radius-md);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.catalog-error__icon {
+  font-size: 3rem;
+  margin-bottom: var(--space-lg);
+}
+
+.catalog-error__title {
+  font-size: 1.25rem;
+  margin-bottom: var(--space-sm);
+}
+
+.catalog-error__message {
+  font-size: 0.9rem;
+  margin-bottom: var(--space-lg);
+}
+
+/* ---------- View Toggle ---------- */
+.catalog-view-toggle {
+  display: flex;
+  gap: var(--space-xs);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  padding: 3px;
+}
+
+.catalog-view-btn {
+  padding: 6px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  color: var(--color-text-dim);
+  transition: all var(--transition-fast);
+}
+
+.catalog-view-btn.active {
+  background: var(--color-primary);
+  color: #fff;
+}

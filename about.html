@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn about the Game Feast team, our mission, and get in touch with us. Frequently asked questions answered.">
+  <title>About Us — Game Feast</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo" aria-label="Game Feast Home">
+<span>Game</span><img src="images/logo.svg" alt="" class="navbar__logo-icon"><span class="navbar__logo-vault">Feast</span>
+      </a>
+      <ul class="navbar__links" id="navLinks" role="menubar">
+        <li role="none"><a href="index.html" class="navbar__link" role="menuitem">Store</a></li>
+        <li role="none"><a href="games.html" class="navbar__link" role="menuitem">Games</a></li>
+        <li role="none"><a href="news.html" class="navbar__link" role="menuitem">News</a></li>
+        <li role="none"><a href="about.html" class="navbar__link active" role="menuitem">About</a></li>
+      </ul>
+      <form class="navbar__search" action="games.html" method="get" onsubmit="return true;">
+        <input type="search" class="navbar__search-input" name="search" id="navSearch" placeholder="Searchup..." aria-label="Searchup">
+        <button type="submit" class="navbar__search-btn" aria-label="Search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+      </form>
+      <button class="navbar__hamburger" id="navHamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main>
+    <!-- About Hero -->
+    <section class="about-hero" aria-labelledby="about-title">
+      <div class="container">
+        <h1 id="about-title" class="about-hero__title">About <span class="text-gradient">Game Feast</span></h1>
+        <p class="about-hero__subtitle">We're on a mission to create the ultimate destination for gamers to discover, explore, and connect with games they'll love.</p>
+      </div>
+    </section>
+
+    <!-- Mission Section -->
+    <section class="section" aria-labelledby="mission-title">
+      <div class="container">
+        <div class="about-mission reveal">
+          <div class="about-mission__content">
+            <h2 id="mission-title">Our <span class="text-gradient">Mission</span></h2>
+            <p>Game Feast was born from a simple idea: finding great games shouldn't be hard. With hundreds of thousands of titles spread across dozens of platforms, discovering your next favorite game can feel overwhelming.</p>
+            <p>We built Game Feast to bring it all together — a unified, beautiful experience for browsing, searching, and learning about games across every platform and genre. Powered by the IGDB / Twitch API, we provide real, comprehensive data on thousands of games.</p>
+            <p>Whether you're a casual mobile gamer or a hardcore PC enthusiast, Game Feast helps you find exactly what you're looking for.</p>
+          </div>
+          <div class="about-mission__visual">
+            <div class="glass-card about-stat-card reveal reveal--delay-1">
+              <div class="about-stat-card__number">800K+</div>
+              <div class="about-stat-card__label">Games Indexed</div>
+            </div>
+            <div class="glass-card about-stat-card reveal reveal--delay-2">
+              <div class="about-stat-card__number">50+</div>
+              <div class="about-stat-card__label">Platforms</div>
+            </div>
+            <div class="glass-card about-stat-card reveal reveal--delay-3">
+              <div class="about-stat-card__number">100+</div>
+              <div class="about-stat-card__label">Genres & Tags</div>
+            </div>
+            <div class="glass-card about-stat-card reveal reveal--delay-4">
+              <div class="about-stat-card__number">24/7</div>
+              <div class="about-stat-card__label">Updated Data</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="about-team" aria-labelledby="team-title">
+      <div class="container">
+        <div class="section__header reveal">
+          <h2 id="team-title">Meet the <span class="text-gradient">Team</span></h2>
+          <p>The passionate people behind Game Feast.</p>
+        </div>
+        <div class="about-team__grid">
+          <article class="glass-card team-card reveal reveal--delay-1" style="max-width: 400px; margin: 0 auto;">
+            <div class="team-card__avatar">H</div>
+            <h3 class="team-card__name">Hussein Araji</h3>
+            <p class="team-card__role">Developer & Designer</p>
+            <p class="team-card__bio">Full-stack developer with a passion for clean code and great user experiences. Designed and built Game Feast from the ground up — architecture, UI/UX, API integration, and Vue.js implementation.</p>
+            <div class="team-card__links">
+              <a href="#" class="team-card__link" aria-label="GitHub profile">⌨</a>
+              <a href="#" class="team-card__link" aria-label="LinkedIn profile">🔗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="about-contact" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section__header reveal">
+          <h2 id="contact-title">Get In <span class="text-gradient">Touch</span></h2>
+          <p>Have a question, suggestion, or want to collaborate? We'd love to hear from you.</p>
+        </div>
+        <div class="about-contact__grid">
+          <!-- Contact Form -->
+          <div class="glass-card contact-form-card reveal">
+            <h3 class="contact-form-card__title">Send Us a Message</h3>
+            <form id="contactForm" novalidate aria-label="Contact form">
+              <div class="form-group">
+                <label for="contactName" class="form-label">Full Name</label>
+                <input type="text" id="contactName" class="form-input" placeholder="John Doe" required aria-required="true">
+                <p class="form-error" id="nameError" role="alert">Please enter your name.</p>
+              </div>
+              <div class="form-group">
+                <label for="contactEmail" class="form-label">Email Address</label>
+                <input type="email" id="contactEmail" class="form-input" placeholder="john@example.com" required aria-required="true">
+                <p class="form-error" id="emailError" role="alert">Please enter a valid email address.</p>
+              </div>
+              <div class="form-group">
+                <label for="contactSubject" class="form-label">Subject</label>
+                <select id="contactSubject" class="form-select" required aria-required="true">
+                  <option value="">Select a subject</option>
+                  <option value="general">General Inquiry</option>
+                  <option value="bug">Bug Report</option>
+                  <option value="feature">Feature Request</option>
+                  <option value="other">Other</option>
+                </select>
+                <p class="form-error" id="subjectError" role="alert">Please select a subject.</p>
+              </div>
+              <div class="form-group">
+                <label for="contactMessage" class="form-label">Message</label>
+                <textarea id="contactMessage" class="form-textarea" placeholder="Tell us what's on your mind..." required aria-required="true"></textarea>
+                <p class="form-error" id="messageError" role="alert">Please enter your message (minimum 10 characters).</p>
+              </div>
+              <button type="submit" class="btn btn--primary btn--lg" style="width: 100%;">Send Message</button>
+            </form>
+            <!-- Success State -->
+            <div class="contact-form__success" id="contactSuccess">
+              <div class="contact-form__success-icon">✅</div>
+              <h3>Message Sent!</h3>
+              <p style="margin-top: var(--space-sm);">Thanks for reaching out! We'll get back to you as soon as possible.</p>
+              <button class="btn btn--secondary" style="margin-top: var(--space-lg);" id="sendAnother">Send Another Message</button>
+            </div>
+          </div>
+
+          <!-- Contact Info Cards -->
+          <div class="contact-info reveal">
+            <article class="glass-card contact-info-card">
+              <div class="contact-info-card__icon">📧</div>
+              <div>
+                <h4 class="contact-info-card__title">Email Us</h4>
+                <p class="contact-info-card__text">hello@gamefeast.com<br>We reply within 24 hours.</p>
+              </div>
+            </article>
+            <article class="glass-card contact-info-card">
+              <div class="contact-info-card__icon">💬</div>
+              <div>
+                <h4 class="contact-info-card__title">Discord Community</h4>
+                <p class="contact-info-card__text">Join our community of gamers.<br>discord.gg/gamefeast</p>
+              </div>
+            </article>
+            <article class="glass-card contact-info-card">
+              <div class="contact-info-card__icon">📍</div>
+              <div>
+                <h4 class="contact-info-card__title">Location</h4>
+                <p class="contact-info-card__text">University of Ottawa<br>Ottawa, ON, Canada</p>
+              </div>
+            </article>
+            <article class="glass-card contact-info-card">
+              <div class="contact-info-card__icon">🕐</div>
+              <div>
+                <h4 class="contact-info-card__title">Response Time</h4>
+                <p class="contact-info-card__text">Typically within 24 hours.<br>Mon – Fri, 9am – 5pm EST</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="about-faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section__header reveal">
+          <h2 id="faq-title">Frequently Asked <span class="text-gradient">Questions</span></h2>
+        </div>
+        <div class="faq-list" id="faqList" role="list">
+          <div class="glass-card faq-item" role="listitem">
+            <button class="faq-item__question" aria-expanded="false" id="faq-btn-1" aria-controls="faq-answer-1">
+              <span>What is Game Feast?</span>
+              <span class="faq-item__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-item__answer" id="faq-answer-1" role="region" aria-labelledby="faq-btn-1">
+              <p class="faq-item__answer-text">Game Feast is a video game discovery platform that lets you search, browse, and explore games across every platform and genre. We pull real-time data from the IGDB database (powered by Twitch), covering thousands of games.</p>
+            </div>
+          </div>
+          <div class="glass-card faq-item" role="listitem">
+            <button class="faq-item__question" aria-expanded="false" id="faq-btn-2" aria-controls="faq-answer-2">
+              <span>Is Game Feast free to use?</span>
+              <span class="faq-item__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-item__answer" id="faq-answer-2" role="region" aria-labelledby="faq-btn-2">
+              <p class="faq-item__answer-text">Yes! Game Feast is completely free. We believe game discovery should be accessible to everyone. Our platform is open-source and powered by the free IGDB / Twitch API.</p>
+            </div>
+          </div>
+          <div class="glass-card faq-item" role="listitem">
+            <button class="faq-item__question" aria-expanded="false" id="faq-btn-3" aria-controls="faq-answer-3">
+              <span>Where does the game data come from?</span>
+              <span class="faq-item__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-item__answer" id="faq-answer-3" role="region" aria-labelledby="faq-btn-3">
+              <p class="faq-item__answer-text">All game data is sourced from IGDB (Internet Game Database), powered by Twitch. It provides comprehensive data including ratings, screenshots, release information, and more.</p>
+            </div>
+          </div>
+          <div class="glass-card faq-item" role="listitem">
+            <button class="faq-item__question" aria-expanded="false" id="faq-btn-4" aria-controls="faq-answer-4">
+              <span>How can I contribute to Game Feast?</span>
+              <span class="faq-item__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-item__answer" id="faq-answer-4" role="region" aria-labelledby="faq-btn-4">
+              <p class="faq-item__answer-text">Game Feast is a student project built for IMD 1005. You can check out our GitHub repository to see the code, report issues, or suggest features. We welcome all feedback!</p>
+            </div>
+          </div>
+          <div class="glass-card faq-item" role="listitem">
+            <button class="faq-item__question" aria-expanded="false" id="faq-btn-5" aria-controls="faq-answer-5">
+              <span>Can I buy games through Game Feast?</span>
+              <span class="faq-item__icon" aria-hidden="true">+</span>
+            </button>
+            <div class="faq-item__answer" id="faq-answer-5" role="region" aria-labelledby="faq-btn-5">
+              <p class="faq-item__answer-text">Game Feast is a discovery platform, not a store. We help you find games and provide detailed information, but purchases happen through official stores like Steam, PlayStation Store, or Xbox Marketplace.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a href="index.html" class="navbar__logo">
+            <span class="navbar__logo-icon">🎮</span>
+            <span>Game</span>Feast
+          </a>
+          <p class="footer__brand-description">Your ultimate destination for discovering and exploring video games across every platform and genre.</p>
+        </div>
+        <div>
+          <h4 class="footer__heading">Explore</h4>
+          <a href="games.html" class="footer__link">Browse Games</a>
+          <a href="news.html" class="footer__link">News</a>
+          <a href="about.html" class="footer__link">About Us</a>
+        </div>
+        <div>
+          <h4 class="footer__heading">Genres</h4>
+          <a href="games.html" class="footer__link">Action</a>
+          <a href="games.html" class="footer__link">RPG</a>
+          <a href="games.html" class="footer__link">Strategy</a>
+        </div>
+        <div>
+          <h4 class="footer__heading">Platforms</h4>
+          <a href="games.html" class="footer__link">PC</a>
+          <a href="games.html" class="footer__link">PlayStation</a>
+          <a href="games.html" class="footer__link">Xbox</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2025 Game Feast. Built for IMD 1005.</p>
+        <p>Powered by <a href="https://www.igdb.com/" target="_blank" rel="noopener noreferrer">IGDB / Twitch API</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+  <script src="js/app.js"></script>
+  <script src="js/about.js"></script>
+</body>
+</html>

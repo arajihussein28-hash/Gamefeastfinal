@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" fill="none">
+  <!-- Controller body -->
+  <path d="M20 25C20 18 25 12 35 12H85C95 12 100 18 100 25V45C100 50 98 54 94 57L80 68C76 71 72 68 72 64V58C72 55 70 53 67 53H53C50 53 48 55 48 58V64C48 68 44 71 40 68L26 57C22 54 20 50 20 45V25Z" fill="white"/>
+  <!-- D-pad -->
+  <rect x="32" y="28" width="6" height="18" rx="1.5" fill="#333"/>
+  <rect x="29" y="34" width="12" height="6" rx="1.5" fill="#333"/>
+  <!-- Speed lines on left -->
+  <line x1="12" y1="20" x2="22" y2="28" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+  <line x1="8" y1="28" x2="20" y2="33" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+  <line x1="10" y1="38" x2="20" y2="38" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.6"/>
+  <!-- Colored buttons -->
+  <circle cx="78" cy="28" r="4" fill="#FF4444"/>
+  <circle cx="88" cy="28" r="4" fill="#FFCC00"/>
+  <circle cx="78" cy="38" r="4" fill="#00CC66"/>
+  <circle cx="88" cy="38" r="4" fill="#4488FF"/>
+</svg>

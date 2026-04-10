@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="View detailed game information including screenshots, ratings, platforms, and more on Game Feast.">
+  <title>Game Details — Game Feast</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/game-detail.css">
+  <link rel="icon" href="images/logo.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <!-- ========== NAVIGATION ========== -->
+  <nav class="navbar" aria-label="Main navigation">
+    <div class="container navbar__inner">
+      <a href="index.html" class="navbar__logo" aria-label="Game Feast Home">
+<span>Game</span><img src="images/logo.svg" alt="" class="navbar__logo-icon"><span class="navbar__logo-vault">Feast</span>
+      </a>
+      <ul class="navbar__links" id="navLinks" role="menubar">
+        <li role="none"><a href="index.html" class="navbar__link" role="menuitem">Store</a></li>
+        <li role="none"><a href="games.html" class="navbar__link active" role="menuitem">Games</a></li>
+        <li role="none"><a href="news.html" class="navbar__link" role="menuitem">News</a></li>
+        <li role="none"><a href="about.html" class="navbar__link" role="menuitem">About</a></li>
+      </ul>
+      <form class="navbar__search" action="games.html" method="get" onsubmit="return true;">
+        <input type="search" class="navbar__search-input" name="search" id="navSearch" placeholder="Searchup..." aria-label="Searchup">
+        <button type="submit" class="navbar__search-btn" aria-label="Search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></button>
+      </form>
+      <button class="navbar__hamburger" id="navHamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <!-- ========== MAIN CONTENT ========== -->
+  <main>
+    <!-- Loading State -->
+    <div id="detailLoading" class="section" aria-label="Loading game details">
+      <div class="container">
+        <div class="skeleton" style="height: 350px; border-radius: var(--radius-lg); margin-bottom: var(--space-xl);"></div>
+        <div class="skeleton skeleton--text" style="width: 40%; height: 32px; margin-bottom: var(--space-md);"></div>
+        <div class="skeleton skeleton--text" style="width: 80%;"></div>
+        <div class="skeleton skeleton--text" style="width: 60%;"></div>
+      </div>
+    </div>
+
+    <!-- Error State -->
+    <div id="detailError" class="section" style="display: none;" role="alert">
+      <div class="container text-center">
+        <div style="font-size: 4rem; margin-bottom: var(--space-lg);">😢</div>
+        <h2>Game Not Found</h2>
+        <p style="margin: var(--space-md) 0 var(--space-xl);">We couldn't find that game. It may have been removed or the link is incorrect.</p>
+        <a href="games.html" class="btn btn--primary">Browse All Games</a>
+      </div>
+    </div>
+
+    <!-- Game Detail Content (hidden until loaded) -->
+    <div id="detailContent" style="display: none;">
+      <!-- Detail Hero -->
+      <section class="detail-hero" aria-labelledby="gameTitle">
+        <div class="detail-hero__bg">
+          <img id="heroBgImage" src="" alt="" aria-hidden="true">
+        </div>
+        <div class="container detail-hero__content">
+          <nav class="detail-hero__breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">›</span>
+            <a href="games.html">Games</a>
+            <span aria-hidden="true">›</span>
+            <span id="breadcrumbTitle" aria-current="page"></span>
+          </nav>
+          <h1 id="gameTitle" class="detail-hero__title"></h1>
+          <div class="detail-hero__meta" id="gameMeta"></div>
+        </div>
+      </section>
+
+      <!-- Detail Content Grid -->
+      <section class="container">
+        <div class="detail-content">
+          <!-- Main Content -->
+          <div>
+            <!-- Description -->
+            <article class="detail-description" aria-labelledby="descTitle">
+              <h2 id="descTitle" style="font-size: 1.5rem; margin-bottom: var(--space-lg);">About This Game</h2>
+              <div class="detail-description__text" id="gameDescription"></div>
+            </article>
+
+            <!-- Screenshots -->
+            <article class="detail-screenshots" id="screenshotsSection" aria-labelledby="screenshotsTitle">
+              <h2 id="screenshotsTitle" class="detail-screenshots__title">Screenshots</h2>
+              <div class="screenshots-grid" id="screenshotsGrid"></div>
+            </article>
+          </div>
+
+          <!-- Sidebar -->
+          <aside class="detail-sidebar">
+            <!-- Rating Card -->
+            <div class="glass-card detail-info-card" id="ratingCard">
+              <h3 class="detail-info-card__title">Rating</h3>
+              <div class="rating-display" id="ratingDisplay"></div>
+            </div>
+
+            <!-- Game Info Card -->
+            <div class="glass-card detail-info-card">
+              <h3 class="detail-info-card__title">Game Info</h3>
+              <div id="gameInfoRows"></div>
+            </div>
+
+            <!-- Platforms Card -->
+            <div class="glass-card detail-info-card">
+              <h3 class="detail-info-card__title">Platforms</h3>
+              <div class="platform-tags" id="platformTags"></div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Similar Games -->
+      <section class="similar-games" aria-labelledby="similarTitle" id="similarSection">
+        <div class="container">
+          <h2 id="similarTitle" class="similar-games__title">You Might Also Like</h2>
+          <div class="similar-games__grid" id="similarGrid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-label="Image viewer" aria-hidden="true">
+      <button class="lightbox__close" id="lightboxClose" aria-label="Close image viewer">&times;</button>
+      <img class="lightbox__image" id="lightboxImage" src="" alt="">
+    </div>
+  </main>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a href="index.html" class="navbar__logo">
+            <span class="navbar__logo-icon">🎮</span>
+            <span>Game</span>Feast
+          </a>
+          <p class="footer__brand-description">Your ultimate destination for discovering and exploring video games across every platform and genre.</p>
+        </div>
+        <div>
+          <h4 class="footer__heading">Explore</h4>
+          <a href="games.html" class="footer__link">Browse Games</a>
+          <a href="news.html" class="footer__link">News</a>
+          <a href="about.html" class="footer__link">About Us</a>
+        </div>
+        <div>
+          <h4 class="footer__heading">Genres</h4>
+          <a href="games.html" class="footer__link">Action</a>
+          <a href="games.html" class="footer__link">RPG</a>
+          <a href="games.html" class="footer__link">Strategy</a>
+        </div>
+        <div>
+          <h4 class="footer__heading">Platforms</h4>
+          <a href="games.html" class="footer__link">PC</a>
+          <a href="games.html" class="footer__link">PlayStation</a>
+          <a href="games.html" class="footer__link">Xbox</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2025 Game Feast. Built for IMD 1005.</p>
+        <p>Powered by <a href="https://www.igdb.com/" target="_blank" rel="noopener noreferrer">IGDB / Twitch API</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+  <script src="js/app.js"></script>
+  <script src="js/fallback-data.js"></script>
+  <script src="js/game-detail.js"></script>
+</body>
+</html>
